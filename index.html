@@ -15,6 +15,7 @@
             --pink-secondary: #FFD1D7;
             --pink-dark: #D85C6D;
             --light-bg: #FFF5F6;
+            --text-dark: #4A4A4A;
         }
 
         html {
@@ -28,73 +29,361 @@
             overflow-x: hidden;
         }
 
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--pink-secondary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--pink-primary);
+        }
+
+        /* NAVBAR */
         .bg-pink-nav {
-            background-color: white;
+            background-color: #ffffff;
             border-bottom: 2px solid var(--pink-secondary);
         }
 
+        .navbar-brand {
+            color: var(--pink-dark) !important;
+            font-weight: bold;
+            animation: brandAppear .8s ease-out both;
+        }
+
         .nav-link {
-            transition: color 0.3s ease;
+            transition: color .2s ease;
         }
 
-        .nav-link:hover {
-            color: var(--pink-primary) !important;
+        .nav-link:hover,
+        .nav-link.active-pink {
+            color: var(--pink-dark) !important;
         }
 
+        /* SLOW IN AND SLOW OUT: MENU */
+        .navbar-collapse {
+            transition: height .4s cubic-bezier(.2, 0, 0, 1);
+        }
+
+        /* TOMBOL */
         .btn-pink {
             background-color: var(--pink-primary);
             color: white;
+            border: none;
             border-radius: 20px;
-            transition: all 0.3s ease;
-            animation: buttonIntro 1s ease both;
+            transition:
+                transform .15s ease-out,
+                background-color .15s ease-out,
+                box-shadow .15s ease-out;
         }
 
         .btn-pink:hover {
             background-color: var(--pink-dark);
             color: white;
-            box-shadow: 0 4px 15px rgba(216, 92, 109, 0.4);
+            box-shadow: 0 5px 16px rgba(216, 92, 109, .35);
             transform: translateY(-3px) scale(1.04);
         }
 
+        /* 1. SQUASH AND STRETCH */
         .btn-pink:active {
-            transform: scale(0.94);
+            transform: scale(.94);
         }
 
+        /* HERO SECTION */
         .hero-section {
-            background: linear-gradient(135deg, #FFF5F6 0%, var(--pink-secondary) 100%);
+            background: linear-gradient(
+                135deg,
+                #FFF5F6 0%,
+                var(--pink-secondary) 100%
+            );
             padding: 80px 0;
             overflow: hidden;
         }
 
-        .hero-text {
-            animation: heroTextIn 1s ease-out both;
-        }
-
         .hero-image {
-            animation: heroImageIn 1.2s ease-out both;
+            width: 100%;
+            border-radius: 20px;
+            transform-origin: center bottom;
+
+            /* 4. STRAIGHT AHEAD AND POSE TO POSE */
+            animation: heroPose 1.2s ease-out both;
         }
 
+        /* 5. FOLLOW THROUGH AND OVERLAPPING */
+        .hero-badge {
+            animation: textAppear .7s ease-out .35s both;
+        }
+
+        .hero-title {
+            animation: textAppear .7s ease-out .5s both;
+        }
+
+        .hero-description {
+            animation: textAppear .7s ease-out .65s both;
+        }
+
+        .hero-button {
+            animation: textAppear .7s ease-out .8s both;
+        }
+
+        /* 6. SLOW IN AND SLOW OUT */
+        @keyframes heroPose {
+            0% {
+                opacity: 0;
+                transform: translateX(90px) scale(.88);
+            }
+
+            45% {
+                opacity: 1;
+                transform: translateX(-12px) scale(1.04);
+            }
+
+            75% {
+                transform: translateX(5px) scale(.99);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        @keyframes textAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes brandAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* PRODUK */
         .card-product {
             border: none;
             border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(255, 142, 158, 0.15);
-            transition: all 0.35s ease;
-            animation: cardAppear 0.8s ease-out both;
-        }
+            overflow: hidden;
+            background: white;
 
-        .card-product:hover {
-            transform: translateY(-7px) scale(1.02);
-            box-shadow: 0 8px 25px rgba(255, 142, 158, 0.35);
+            /* 9. TIMING */
+            transition:
+                transform .25s ease-out,
+                box-shadow .25s ease-out;
+
+            box-shadow: 0 4px 15px rgba(255, 142, 158, .15);
         }
 
         .card-product img {
+            width: 100%;
             height: 190px;
             object-fit: cover;
         }
 
-        /* Bagian 12 Prinsip Animasi */
+        /* 2. ANTICIPATION */
+        /* 11. SOLID DRAWING */
+        .card-product:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(216, 92, 109, .28);
+        }
+
+        /* ANIMASI KARTU BERURUTAN */
+        .card-product:nth-child(1) {
+            animation: cardAppear .7s ease-out .1s both;
+        }
+
+        .card-product:nth-child(2) {
+            animation: cardAppear .7s ease-out .2s both;
+        }
+
+        .card-product:nth-child(3) {
+            animation: cardAppear .7s ease-out .3s both;
+        }
+
+        .card-product:nth-child(4) {
+            animation: cardAppear .7s ease-out .4s both;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* KERANJANG */
+        .cart-button {
+            position: relative;
+            border: 1px solid var(--pink-secondary);
+            background: white;
+            color: var(--pink-dark);
+            border-radius: 20px;
+            padding: 7px 14px;
+        }
+
+        .cart-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--pink-dark);
+            color: white;
+            width: 21px;
+            height: 21px;
+            font-size: 11px;
+            border-radius: 50%;
+            margin-left: 4px;
+        }
+
+        /* 7. ARCS */
+        .flying-product {
+            position: fixed;
+            z-index: 9999;
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        /* 8. SECONDARY ACTION */
+        .confetti {
+            position: fixed;
+            z-index: 10000;
+            width: 9px;
+            height: 13px;
+            pointer-events: none;
+            animation: confettiFall 1.2s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(180px) rotate(500deg);
+            }
+        }
+
+        /* 3. STAGING: MODAL DAN LATAR REDUP */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10001;
+            background: rgba(30, 15, 20, .65);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity .25s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .custom-modal {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 28px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .2);
+            animation: modalAppear .3s ease-out both;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(.88) translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* 10. EXAGGERATION */
+        .shake {
+            animation: shakeError .45s ease-in-out;
+            border: 2px solid #dc3545 !important;
+        }
+
+        @keyframes shakeError {
+            0%, 100% {
+                transform: translateX(0);
+            }
+
+            20%, 60% {
+                transform: translateX(-9px);
+            }
+
+            40%, 80% {
+                transform: translateX(9px);
+            }
+        }
+
+        /* 12. APPEAL */
+        .berry-mascot {
+            display: inline-block;
+            font-size: 38px;
+            animation: mascotWave 1.5s ease-in-out infinite;
+            transform-origin: 70% 80%;
+        }
+
+        @keyframes mascotWave {
+            0%, 100% {
+                transform: rotate(0);
+            }
+
+            25% {
+                transform: rotate(15deg);
+            }
+
+            50% {
+                transform: rotate(-10deg);
+            }
+
+            75% {
+                transform: rotate(12deg);
+            }
+        }
+
+        /* BAGIAN PRINSIP */
         .principle-section {
-            background-color: white;
+            background: white;
         }
 
         .principle-card {
@@ -103,13 +392,13 @@
             border: 1px solid #ffe0e4;
             border-radius: 16px;
             background: #fffafb;
-            box-shadow: 0 4px 14px rgba(255, 142, 158, 0.12);
-            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(255, 142, 158, .12);
+            transition: transform .25s ease, box-shadow .25s ease;
         }
 
         .principle-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 9px 22px rgba(216, 92, 109, 0.18);
+            transform: translateY(-5px);
+            box-shadow: 0 9px 22px rgba(216, 92, 109, .2);
         }
 
         .principle-number {
@@ -133,81 +422,59 @@
 
         .principle-card p {
             color: #6c6264;
-            font-size: 0.9rem;
+            font-size: .9rem;
             margin-bottom: 0;
+        }
+
+        .demo-box {
+            background: #fff5f6;
+            border: 1px solid #ffd1d7;
+            padding: 22px;
+            border-radius: 16px;
+            height: 100%;
+        }
+
+        .demo-box h5 {
+            color: var(--pink-dark);
+            font-weight: bold;
+        }
+
+        .demo-input {
+            border: 1px solid #ffd1d7;
+            border-radius: 10px;
+            padding: 10px 13px;
+            width: 100%;
+            outline: none;
+        }
+
+        .demo-input:focus {
+            border-color: var(--pink-primary);
+            box-shadow: 0 0 0 3px rgba(255, 142, 158, .15);
         }
 
         footer {
             background-color: #e0346a;
-            color: white;
+            color: #f8f9fa;
         }
 
         footer a i {
-            transition: all 0.3s ease;
+            transition: color .2s ease, transform .2s ease;
         }
 
         footer a:hover i {
-            color: var(--pink-primary) !important;
+            color: white !important;
             transform: translateY(-3px);
         }
 
-        /* Animasi CSS */
-        @keyframes heroTextIn {
-            from {
-                opacity: 0;
-                transform: translateX(-35px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes heroImageIn {
-            0% {
-                opacity: 0;
-                transform: translateX(35px) scale(0.94);
-            }
-            70% {
-                opacity: 1;
-                transform: translateX(-5px) scale(1.02);
-            }
-            100% {
-                opacity: 1;
-                transform: translateX(0) scale(1);
-            }
-        }
-
-        @keyframes buttonIntro {
-            0% {
-                opacity: 0;
-                transform: translateY(15px) scale(0.9);
-            }
-            70% {
-                opacity: 1;
-                transform: translateY(-3px) scale(1.04);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        @keyframes cardAppear {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
+        /* AKSESIBILITAS */
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                transition-duration: 0.01ms !important;
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
@@ -218,8 +485,9 @@
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg bg-pink-nav sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html" style="color: var(--pink-dark);">
-                <i class="bi bi-sparkles"></i> Pinkéa Berry Beauty
+
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-stars"></i> Pinkéa Berry Beauty
             </a>
 
             <button class="navbar-toggler border-0" type="button"
@@ -228,12 +496,36 @@
             </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto text-center">
-                    <li class="nav-item"><a class="nav-link active-pink" href="index.html">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link text-dark" href="tentang.html">Tentang</a></li>
-                    <li class="nav-item"><a class="nav-link text-dark" href="katalog.html">Katalog</a></li>
-                    <li class="nav-item"><a class="nav-link text-dark" href="bayar.html">Bayar</a></li>
-                    <li class="nav-item"><a class="nav-link text-dark" href="kontak.html">Kontak</a></li>
+                <ul class="navbar-nav ms-auto text-center align-items-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link active-pink" href="index.html">Beranda</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="tentang.html">Tentang</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="katalog.html">Katalog</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="bayar.html">Bayar</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="kontak.html">Kontak</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button class="cart-button" id="cartButton">
+                            <i class="bi bi-bag-heart"></i>
+                            Keranjang
+                            <span class="cart-count" id="cartCount">0</span>
+                        </button>
+                    </li>
+
                 </ul>
             </div>
         </div>
@@ -241,35 +533,40 @@
 
     <main>
 
-        <!-- HERO SECTION -->
+        <!-- HERO / BERANDA -->
         <section class="hero-section">
             <div class="container">
                 <div class="row align-items-center g-4">
 
-                    <div class="col-md-6 text-center text-md-start hero-text">
-                        <span class="badge bg-white text-danger mb-2 px-3 py-2 rounded-pill shadow-sm">
+                    <div class="col-md-6 text-center text-md-start">
+
+                        <span class="badge bg-white text-danger mb-2 px-3 py-2 rounded-pill shadow-sm hero-badge">
                             New Collection 2026
                         </span>
 
-                        <h1 class="display-5 fw-bold lh-base" style="color: #4A4A4A;">
+                        <h1 class="display-5 fw-bold lh-base hero-title"
+                            style="color: var(--text-dark);">
                             Pancarkan Cantik Alamimu Bersama
                             <span style="color: var(--pink-dark);">Pinkéa Berry</span>
                         </h1>
 
-                        <p class="lead my-4 text-muted">
+                        <p class="lead my-4 text-muted hero-description">
                             Temukan produk make-up berkualitas tinggi yang aman,
                             bersertifikasi, dan bikin kamu makin percaya diri setiap hari.
                         </p>
 
-                        <a href="katalog.html" class="btn btn-pink btn-lg px-4 shadow">
-                            Belanja Sekarang <i class="bi bi-arrow-right"></i>
+                        <a href="katalog.html"
+                            class="btn btn-pink btn-lg px-4 shadow hero-button">
+                            Belanja Sekarang
+                            <i class="bi bi-arrow-right"></i>
                         </a>
+
                     </div>
 
                     <div class="col-md-6 text-center">
                         <img src="Base Kylie Jenner.jpeg"
-                            alt="Make Up Hero"
-                            class="img-fluid rounded-4 shadow hero-image">
+                            alt="Produk makeup Pinkéa Berry"
+                            class="img-fluid shadow hero-image">
                     </div>
 
                 </div>
@@ -287,84 +584,112 @@
 
                 <div class="row g-4">
 
+                    <!-- PRODUK 1 -->
                     <div class="col-6 col-md-3">
                         <div class="card card-product h-100">
+
                             <img src="Rhode Peptide Lip Tints.jpeg"
-                                class="card-img-top rounded-top-4" alt="Lipstick">
+                                class="card-img-top" alt="Lip Tint">
 
                             <div class="card-body p-3 d-flex flex-column justify-content-between">
                                 <div>
-                                    <h6 class="card-title fw-bold mb-1">Velvet Matte Lipstick</h6>
-                                    <p class="text-muted small mb-2">Shade 03 Rose Pink</p>
+                                    <h6 class="card-title fw-bold">Velvet Matte Lipstick</h6>
+                                    <p class="text-muted small">Shade 03 Rose Pink</p>
                                 </div>
 
                                 <div>
-                                    <p class="fw-bold text-danger mb-2">Rp 85.000</p>
-                                    <a href="bayar.html" class="btn btn-pink btn-sm w-100">
-                                        <i class="bi bi-cart-plus"></i> Beli
+                                    <p class="fw-bold text-danger">Rp 85.000</p>
+
+                                    <button class="btn btn-pink btn-sm w-100 mb-2 add-cart">
+                                        <i class="bi bi-bag-plus"></i> Tambah ke Keranjang
+                                    </button>
+
+                                    <a href="bayar.html" class="btn btn-outline-danger btn-sm w-100">
+                                        Beli Sekarang
                                     </a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
+                    <!-- PRODUK 2 -->
                     <div class="col-6 col-md-3">
                         <div class="card card-product h-100">
+
                             <img src="mascara rare beauty.jpeg"
-                                class="card-img-top rounded-top-4" alt="Mascara">
+                                class="card-img-top" alt="Rare Beauty Mascara">
 
                             <div class="card-body p-3 d-flex flex-column justify-content-between">
                                 <div>
-                                    <h6 class="card-title fw-bold mb-1">RARE Beauty Mascara</h6>
-                                    <p class="text-muted small mb-2">Waterproof Black</p>
+                                    <h6 class="card-title fw-bold">RARE Beauty Mascara</h6>
+                                    <p class="text-muted small">Waterproof Black</p>
                                 </div>
 
                                 <div>
-                                    <p class="fw-bold text-danger mb-2">Rp 150.000</p>
-                                    <a href="bayar.html" class="btn btn-pink btn-sm w-100">
-                                        <i class="bi bi-cart-plus"></i> Beli
+                                    <p class="fw-bold text-danger">Rp 150.000</p>
+
+                                    <button class="btn btn-pink btn-sm w-100 mb-2 add-cart">
+                                        <i class="bi bi-bag-plus"></i> Tambah ke Keranjang
+                                    </button>
+
+                                    <a href="bayar.html" class="btn btn-outline-danger btn-sm w-100">
+                                        Beli Sekarang
                                     </a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
+                    <!-- PRODUK 3 -->
                     <div class="col-6 col-md-3">
                         <div class="card card-product h-100">
+
                             <img src="cusion tir tir.jpeg"
-                                class="card-img-top rounded-top-4" alt="Cushion">
+                                class="card-img-top" alt="Cushion TIRTIR">
 
                             <div class="card-body p-3 d-flex flex-column justify-content-between">
                                 <div>
-                                    <h6 class="card-title fw-bold mb-1">Flawless Cushion TIR-TIR</h6>
-                                    <p class="text-muted small mb-2">Shade Natural</p>
+                                    <h6 class="card-title fw-bold">Flawless Cushion TIR-TIR</h6>
+                                    <p class="text-muted small">Shade Natural</p>
                                 </div>
 
                                 <div>
-                                    <p class="fw-bold text-danger mb-2">Rp 95.000</p>
-                                    <a href="bayar.html" class="btn btn-pink btn-sm w-100">
-                                        <i class="bi bi-cart-plus"></i> Beli
+                                    <p class="fw-bold text-danger">Rp 95.000</p>
+
+                                    <button class="btn btn-pink btn-sm w-100 mb-2 add-cart">
+                                        <i class="bi bi-bag-plus"></i> Tambah ke Keranjang
+                                    </button>
+
+                                    <a href="bayar.html" class="btn btn-outline-danger btn-sm w-100">
+                                        Beli Sekarang
                                     </a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
+                    <!-- PRODUK 4 -->
                     <div class="col-6 col-md-3">
                         <div class="card card-product h-100">
+
                             <img src="huda beauty.jpeg"
-                                class="card-img-top rounded-top-4" alt="Blush On">
+                                class="card-img-top" alt="Huda Beauty">
 
                             <div class="card-body p-3 d-flex flex-column justify-content-between">
                                 <div>
-                                    <h6 class="card-title fw-bold mb-1">Cheeky Glow Blush</h6>
-                                    <p class="text-muted small mb-2">Shade Peach Pink</p>
+                                    <h6 class="card-title fw-bold">Cheeky Glow Blush</h6>
+                                    <p class="text-muted small">Shade Peach Pink</p>
                                 </div>
 
                                 <div>
-                                    <p class="fw-bold text-danger mb-2">Rp 75.000</p>
-                                    <a href="bayar.html" class="btn btn-pink btn-sm w-100">
-                                        <i class="bi bi-cart-plus"></i> Beli
+                                    <p class="fw-bold text-danger">Rp 75.000</p>
+
+                                    <button class="btn btn-pink btn-sm w-100 mb-2 add-cart">
+                                        <i class="bi bi-bag-plus"></i> Tambah ke Keranjang
+                                    </button>
+
+                                    <a href="bayar.html" class="btn btn-outline-danger btn-sm w-100">
+                                        Beli Sekarang
                                     </a>
                                 </div>
                             </div>
@@ -375,14 +700,14 @@
             </div>
         </section>
 
-        <!-- 12 PRINSIP ANIMASI -->
+        <!-- DEMO 12 PRINSIP -->
         <section class="principle-section py-5" id="prinsip-animasi">
             <div class="container">
 
                 <div class="text-center mb-5">
                     <h2 class="fw-bold">12 Prinsip Animasi</h2>
                     <p class="text-muted">
-                        Prinsip dasar animasi dan penerapannya pada website Pinkéa Berry Beauty.
+                        Penerapan 12 prinsip animasi pada website Pinkéa Berry Beauty.
                     </p>
                 </div>
 
@@ -392,7 +717,7 @@
                         <div class="principle-card">
                             <span class="principle-number">1</span>
                             <h5>Squash and Stretch</h5>
-                            <p>Memberikan kesan lentur atau perubahan bentuk pada objek. Pada website, efek tekan pada tombol dibuat sedikit mengecil saat diklik.</p>
+                            <p>Tombol mengecil sedikit ketika ditekan, kemudian kembali ke ukuran semula.</p>
                         </div>
                     </div>
 
@@ -400,7 +725,7 @@
                         <div class="principle-card">
                             <span class="principle-number">2</span>
                             <h5>Anticipation</h5>
-                            <p>Gerakan persiapan sebelum gerakan utama. Tombol dan gambar utama memiliki gerakan awal sebelum tampil pada posisi akhirnya.</p>
+                            <p>Kartu produk sedikit terangkat ketika kursor diarahkan sebelum pengguna mengekliknya.</p>
                         </div>
                     </div>
 
@@ -408,7 +733,7 @@
                         <div class="principle-card">
                             <span class="principle-number">3</span>
                             <h5>Staging</h5>
-                            <p>Mengarahkan perhatian pengunjung ke bagian penting. Judul utama, deskripsi, dan tombol Belanja Sekarang diletakkan di bagian depan halaman.</p>
+                            <p>Latar belakang diredupkan ketika jendela informasi produk muncul sehingga perhatian tertuju pada dialog.</p>
                         </div>
                     </div>
 
@@ -416,15 +741,15 @@
                         <div class="principle-card">
                             <span class="principle-number">4</span>
                             <h5>Straight Ahead and Pose to Pose</h5>
-                            <p>Teknik menyusun gerakan secara berurutan atau berdasarkan pose utama. Animasi masuk pada gambar dan tombol menggunakan beberapa tahapan gerakan.</p>
+                            <p>Gambar utama menggunakan beberapa pose awal, tengah, dan akhir melalui keyframes CSS.</p>
                         </div>
                     </div>
 
                     <div class="col-12 col-sm-6 col-lg-4">
                         <div class="principle-card">
                             <span class="principle-number">5</span>
-                            <h5>Follow Through and Overlapping Action</h5>
-                            <p>Gerakan lanjutan yang terjadi setelah gerakan utama. Gambar utama sedikit melewati posisi akhir sebelum kembali ke posisi normal.</p>
+                            <h5>Follow Through and Overlapping</h5>
+                            <p>Gambar utama muncul terlebih dahulu, kemudian judul, deskripsi, dan tombol menyusul.</p>
                         </div>
                     </div>
 
@@ -432,7 +757,7 @@
                         <div class="principle-card">
                             <span class="principle-number">6</span>
                             <h5>Slow In and Slow Out</h5>
-                            <p>Gerakan dimulai dan diakhiri secara perlahan. Efek transisi pada tombol, kartu produk, dan menu dibuat lebih halus.</p>
+                            <p>Menu dan elemen website menggunakan transisi yang melambat saat mendekati posisi akhirnya.</p>
                         </div>
                     </div>
 
@@ -440,7 +765,7 @@
                         <div class="principle-card">
                             <span class="principle-number">7</span>
                             <h5>Arcs</h5>
-                            <p>Gerakan mengikuti jalur melengkung. Perubahan posisi dan ukuran gambar utama dibuat bertahap sehingga terasa lebih alami.</p>
+                            <p>Gambar produk bergerak mengikuti lintasan melengkung menuju ikon keranjang ketika ditambahkan.</p>
                         </div>
                     </div>
 
@@ -448,7 +773,7 @@
                         <div class="principle-card">
                             <span class="principle-number">8</span>
                             <h5>Secondary Action</h5>
-                            <p>Gerakan tambahan yang mendukung gerakan utama. Ikon pada tombol dan ikon media sosial ikut memberikan respons saat diarahkan.</p>
+                            <p>Konfeti kecil muncul sebagai gerakan tambahan setelah simulasi pembayaran berhasil ditekan.</p>
                         </div>
                     </div>
 
@@ -456,7 +781,7 @@
                         <div class="principle-card">
                             <span class="principle-number">9</span>
                             <h5>Timing</h5>
-                            <p>Mengatur durasi dan kecepatan gerakan. Setiap efek transisi memiliki waktu tertentu agar tampilan tidak terasa terlalu cepat atau lambat.</p>
+                            <p>Durasi hover, modal, dan animasi masuk diatur agar gerakan terasa sesuai dan tidak terlalu lambat.</p>
                         </div>
                     </div>
 
@@ -464,7 +789,7 @@
                         <div class="principle-card">
                             <span class="principle-number">10</span>
                             <h5>Exaggeration</h5>
-                            <p>Melebihkan gerakan untuk memberi penekanan. Tombol dan kartu produk sedikit membesar atau terangkat ketika diarahkan.</p>
+                            <p>Kolom input demo bergetar ketika tombol uji kesalahan ditekan untuk memperjelas pesan kesalahan.</p>
                         </div>
                     </div>
 
@@ -472,7 +797,7 @@
                         <div class="principle-card">
                             <span class="principle-number">11</span>
                             <h5>Solid Drawing</h5>
-                            <p>Memperhatikan bentuk, volume, dan kesan ruang objek. Kartu produk menggunakan bayangan dan sudut yang konsisten agar terlihat memiliki kedalaman.</p>
+                            <p>Bayangan kartu produk ikut membesar ketika kartu terangkat sehingga memberikan kesan kedalaman.</p>
                         </div>
                     </div>
 
@@ -480,21 +805,113 @@
                         <div class="principle-card">
                             <span class="principle-number">12</span>
                             <h5>Appeal</h5>
-                            <p>Membuat tampilan menarik dan nyaman dilihat. Warna pink, susunan produk, ikon, dan desain yang konsisten membangun daya tarik website.</p>
+                            <p>Maskot stroberi bergerak melambai dengan tampilan yang sesuai karakter merek Pinkéa Berry.</p>
                         </div>
                     </div>
 
                 </div>
+
+                <!-- CONTOH STAGING -->
+                <div class="row g-4 mt-4">
+
+                    <div class="col-md-6">
+                        <div class="demo-box">
+                            <h5><i class="bi bi-window"></i> Demo Staging</h5>
+                            <p class="text-muted small">
+                                Klik tombol berikut untuk melihat latar belakang meredup ketika dialog muncul.
+                            </p>
+
+                            <button class="btn btn-pink" id="openModal">
+                                Tampilkan Dialog
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CONTOH EXAGGERATION -->
+                    <div class="col-md-6">
+                        <div class="demo-box">
+                            <h5><i class="bi bi-exclamation-circle"></i> Demo Exaggeration</h5>
+                            <p class="text-muted small">
+                                Tekan tombol untuk melihat kolom input bergetar sebagai tanda kesalahan.
+                            </p>
+
+                            <input type="password" class="demo-input mb-3" id="demoInput"
+                                placeholder="Kolom input demo">
+
+                            <button class="btn btn-pink" id="testError">
+                                Uji Efek Kesalahan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CONTOH SECONDARY ACTION -->
+                    <div class="col-md-6">
+                        <div class="demo-box text-center">
+                            <h5><i class="bi bi-stars"></i> Demo Secondary Action</h5>
+                            <p class="text-muted small">
+                                Tekan tombol untuk melihat konfeti sebagai efek tambahan.
+                            </p>
+
+                            <button class="btn btn-pink" id="successButton">
+                                <i class="bi bi-check-circle"></i>
+                                Simulasi Pembayaran Berhasil
+                            </button>
+
+                            <p class="small text-muted mt-2 mb-0">
+                                Ini hanya simulasi animasi, bukan pembayaran sungguhan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- CONTOH APPEAL -->
+                    <div class="col-md-6">
+                        <div class="demo-box text-center">
+                            <h5>Selamat Datang di Pinkéa Berry!</h5>
+
+                            <span class="berry-mascot">🍓</span>
+
+                            <p class="text-muted small mb-0">
+                                Maskot bergerak melambai sebagai bagian dari daya tarik visual website.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
             </div>
         </section>
 
     </main>
 
+    <!-- MODAL STAGING -->
+    <div class="modal-overlay" id="productModal">
+        <div class="custom-modal">
+
+            <div class="mb-3">
+                <i class="bi bi-stars fs-1" style="color: var(--pink-primary);"></i>
+            </div>
+
+            <h4 class="fw-bold" style="color: var(--pink-dark);">
+                Pinkéa Berry Beauty
+            </h4>
+
+            <p class="text-muted">
+                Selamat datang! Temukan produk kecantikan favoritmu di sini.
+            </p>
+
+            <button class="btn btn-pink px-4" id="closeModal">
+                Mengerti
+            </button>
+
+        </div>
+    </div>
+
     <!-- FOOTER -->
     <footer class="py-4 mt-5">
         <div class="container text-center">
+
             <h5 class="fw-bold mb-2" style="color: var(--pink-primary);">
-                <i class="bi bi-sparkles"></i> Pinkéa Berry Beauty
+                <i class="bi bi-stars"></i> Pinkéa Berry Beauty
             </h5>
 
             <p class="small text-white-50 mb-3">
@@ -502,14 +919,195 @@
             </p>
 
             <div class="d-flex justify-content-center gap-3 fs-5 mb-3">
-                <a href="#" class="text-white-50"><i class="bi bi-instagram"></i></a>
-                <a href="#" class="text-white-50"><i class="bi bi-tiktok"></i></a>
-                <a href="#" class="text-white-50"><i class="bi bi-whatsapp"></i></a>
+                <a href="#" class="text-white-50" aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+
+                <a href="#" class="text-white-50" aria-label="TikTok">
+                    <i class="bi bi-tiktok"></i>
+                </a>
+
+                <a href="#" class="text-white-50" aria-label="WhatsApp">
+                    <i class="bi bi-whatsapp"></i>
+                </a>
             </div>
+
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // KERANJANG
+        let cartTotal = 0;
+
+        const cartCount = document.getElementById("cartCount");
+        const cartButton = document.getElementById("cartButton");
+
+        // 7. ARCS: PRODUK TERBANG MELENGKUNG KE KERANJANG
+        document.querySelectorAll(".add-cart").forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                const card = this.closest(".card-product");
+                const image = card.querySelector("img");
+                const imageRect = image.getBoundingClientRect();
+                const cartRect = cartButton.getBoundingClientRect();
+
+                const flyingImage = document.createElement("img");
+
+                flyingImage.src = image.src;
+                flyingImage.className = "flying-product";
+
+                flyingImage.style.left = imageRect.left + "px";
+                flyingImage.style.top = imageRect.top + "px";
+
+                document.body.appendChild(flyingImage);
+
+                const startX = imageRect.left;
+                const startY = imageRect.top;
+
+                const endX = cartRect.left + cartRect.width / 2 - 32;
+                const endY = cartRect.top + cartRect.height / 2 - 32;
+
+                const distanceX = endX - startX;
+                const distanceY = endY - startY;
+
+                const animation = flyingImage.animate([
+                    {
+                        transform: "translate(0, 0) scale(1)",
+                        opacity: 1
+                    },
+                    {
+                        transform:
+                            `translate(${distanceX * .35}px, ${distanceY * .35 - 100}px) scale(.8)`,
+                        opacity: 1,
+                        offset: .45
+                    },
+                    {
+                        transform:
+                            `translate(${distanceX}px, ${distanceY}px) scale(.12)`,
+                        opacity: .2
+                    }
+                ], {
+                    duration: 750,
+                    easing: "cubic-bezier(.2, .8, .3, 1)"
+                });
+
+                animation.onfinish = () => {
+                    flyingImage.remove();
+
+                    cartTotal++;
+                    cartCount.textContent = cartTotal;
+
+                    cartButton.animate([
+                        { transform: "scale(1)" },
+                        { transform: "scale(1.15)" },
+                        { transform: "scale(1)" }
+                    ], {
+                        duration: 250,
+                        easing: "ease-out"
+                    });
+                };
+
+            });
+
+        });
+
+        // 3. STAGING: MODAL MEMBUAT LATAR MEREDUP
+        const modal = document.getElementById("productModal");
+        const openModal = document.getElementById("openModal");
+        const closeModal = document.getElementById("closeModal");
+
+        openModal.addEventListener("click", () => {
+            modal.style.display = "flex";
+
+            requestAnimationFrame(() => {
+                modal.classList.add("show");
+            });
+        });
+
+        function hideModal() {
+            modal.classList.remove("show");
+
+            setTimeout(() => {
+                modal.style.display = "none";
+            }, 250);
+        }
+
+        closeModal.addEventListener("click", hideModal);
+
+        modal.addEventListener("click", function(event) {
+            if (event.target === modal) {
+                hideModal();
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape" && modal.style.display === "flex") {
+                hideModal();
+            }
+        });
+
+        // 10. EXAGGERATION: INPUT BERGETAR SAAT ERROR
+        const demoInput = document.getElementById("demoInput");
+        const testError = document.getElementById("testError");
+
+        testError.addEventListener("click", () => {
+            demoInput.classList.remove("shake");
+
+            void demoInput.offsetWidth;
+
+            demoInput.classList.add("shake");
+        });
+
+        demoInput.addEventListener("animationend", () => {
+            demoInput.classList.remove("shake");
+        });
+
+        // 8. SECONDARY ACTION: KONFETI SETELAH SIMULASI BERHASIL
+        const successButton = document.getElementById("successButton");
+
+        successButton.addEventListener("click", () => {
+
+            const rect = successButton.getBoundingClientRect();
+
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 30; i++) {
+
+                const confetti = document.createElement("span");
+
+                confetti.className = "confetti";
+
+                confetti.style.left =
+                    (centerX + (Math.random() * 140 - 70)) + "px";
+
+                confetti.style.top =
+                    (centerY - 10) + "px";
+
+                confetti.style.backgroundColor = [
+                    "#FF8E9E",
+                    "#FFD1D7",
+                    "#D85C6D",
+                    "#FFC857",
+                    "#FFFFFF"
+                ][Math.floor(Math.random() * 5)];
+
+                confetti.style.animationDelay =
+                    (Math.random() * .25) + "s";
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 1600);
+            }
+
+        });
+
+    </script>
+
 </body>
 </html>
-
