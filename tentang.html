@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -57,22 +58,18 @@
            STAGING - ANIMASI HALAMAN
         ================================= */
 
-        /* Judul muncul pertama */
         .about-header .container {
             animation: stagingHeader .8s ease-out both;
         }
 
-        /* Video dan cerita muncul berikutnya */
         .about-story {
             animation: stagingContent .9s ease-out .3s both;
         }
 
-        /* Bagian kelebihan toko */
         .about-values {
             animation: stagingContent .9s ease-out .5s both;
         }
 
-        /* Kartu muncul satu per satu */
         .about-values .row > div:nth-child(1) .card-value {
             animation: stagingCard .7s ease-out .7s both;
         }
@@ -85,7 +82,6 @@
             animation: stagingCard .7s ease-out 1.1s both;
         }
 
-        /* Animasi judul */
         @keyframes stagingHeader {
             from {
                 opacity: 0;
@@ -98,7 +94,6 @@
             }
         }
 
-        /* Animasi cerita toko */
         @keyframes stagingContent {
             from {
                 opacity: 0;
@@ -111,7 +106,6 @@
             }
         }
 
-        /* Animasi kartu */
         @keyframes stagingCard {
             from {
                 opacity: 0;
@@ -125,160 +119,298 @@
         }
 
         /* =================================
-           STRAIGHT AHEAD AND POSE TO POSE
-           ANIMASI MASKOT STROBERI
+           MASKOT STRAWBERRY PINKÉA BERRY
         ================================= */
 
-        /* Posisi tulisan dinaikkan sedikit */
+        /* Posisi tulisan dan maskot */
         .story-copy {
             transform: translateY(-15px);
         }
 
-        /* Area maskot */
         .berry-mascot-area {
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            margin-top: 12px;
-            min-height: 125px;
+            margin-top: 15px;
+            min-height: 190px;
         }
 
-        /* Maskot stroberi */
-        .berry-mascot {
-            display: inline-block;
-            font-size: 75px;
-            line-height: 1;
-            transform-origin: center bottom;
-
-            /* Pose to Pose */
-            animation: berryPose 4s ease-in-out infinite;
+        /* Area karakter */
+        .berry-character {
+            position: relative;
+            width: 180px;
+            height: 155px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: berryBounce 2.2s ease-in-out infinite;
         }
 
-        /* Tangan maskot */
+        /* Badan strawberry */
+        .berry-body {
+            position: relative;
+            width: 88px;
+            height: 105px;
+            margin-top: 20px;
+            background: linear-gradient(
+                145deg,
+                #ff7895,
+                #f32d64 65%,
+                #d91450
+            );
+            clip-path: polygon(
+                50% 100%,
+                10% 65%,
+                0% 35%,
+                10% 10%,
+                30% 0%,
+                50% 12%,
+                70% 0%,
+                90% 10%,
+                100% 35%,
+                90% 65%
+            );
+            filter: drop-shadow(0 7px 5px rgba(216, 92, 109, .2));
+        }
+
+        /* Daun strawberry */
+        .berry-leaves {
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            width: 100px;
+            height: 28px;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        .berry-leaves span {
+            position: absolute;
+            top: 5px;
+            width: 48px;
+            height: 23px;
+            background: linear-gradient(
+                135deg,
+                #a4db58,
+                #4b9e32
+            );
+            border-radius: 100% 0 100% 0;
+        }
+
+        .berry-leaves span:nth-child(1) {
+            left: 5px;
+            transform: rotate(15deg);
+        }
+
+        .berry-leaves span:nth-child(2) {
+            left: 28px;
+            top: -4px;
+            transform: rotate(45deg);
+        }
+
+        .berry-leaves span:nth-child(3) {
+            right: 0;
+            transform: rotate(75deg);
+        }
+
+        /* Batang daun */
+        .berry-stem {
+            position: absolute;
+            width: 8px;
+            height: 19px;
+            background: #68aa36;
+            border-radius: 10px;
+            top: -18px;
+            left: 47px;
+        }
+
+        /* Mata strawberry */
+        .berry-eyes {
+            position: absolute;
+            top: 35px;
+            left: 23px;
+            display: flex;
+            gap: 26px;
+        }
+
+        .berry-eyes span {
+            width: 9px;
+            height: 12px;
+            background: #492039;
+            border-radius: 50%;
+            animation: berryBlink 4s infinite;
+        }
+
+        /* Pipi strawberry */
+        .berry-cheeks {
+            position: absolute;
+            top: 55px;
+            left: 10px;
+            display: flex;
+            gap: 47px;
+        }
+
+        .berry-cheeks span {
+            width: 17px;
+            height: 9px;
+            background: #ff9bad;
+            border-radius: 50%;
+            opacity: .9;
+        }
+
+        /* Senyum strawberry */
+        .berry-smile {
+            position: absolute;
+            top: 57px;
+            left: 34px;
+            width: 21px;
+            height: 12px;
+            border-bottom: 3px solid #492039;
+            border-radius: 0 0 50% 50%;
+        }
+
+        /* Tangan yang melambai */
         .berry-hand {
-            display: inline-block;
+            position: absolute;
+            top: 35px;
+            right: 8px;
             font-size: 38px;
             transform-origin: bottom center;
-
-            /* Straight Ahead */
-            animation: berryWave 4s ease-in-out infinite;
+            animation: berryWave 1s ease-in-out infinite;
         }
 
-        /* Bayangan maskot */
+        /* Biji strawberry */
+        .berry-seeds {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .berry-seeds span {
+            position: absolute;
+            width: 5px;
+            height: 8px;
+            background: #77213e;
+            border-radius: 50%;
+        }
+
+        .berry-seeds span:nth-child(1) {
+            top: 19px;
+            left: 17px;
+        }
+
+        .berry-seeds span:nth-child(2) {
+            top: 20px;
+            right: 17px;
+        }
+
+        .berry-seeds span:nth-child(3) {
+            top: 77px;
+            left: 20px;
+        }
+
+        .berry-seeds span:nth-child(4) {
+            top: 77px;
+            right: 20px;
+        }
+
+        .berry-seeds span:nth-child(5) {
+            bottom: 12px;
+            left: 41px;
+        }
+
+        /* Bayangan strawberry */
         .berry-shadow {
             width: 65px;
             height: 10px;
-            background: rgba(216, 92, 109, 0.18);
+            margin-top: -5px;
+            background: rgba(216, 92, 109, .16);
             border-radius: 50%;
-            margin: -3px auto 0;
-
-            animation: berryShadow 4s ease-in-out infinite;
+            animation: berryShadow 2.2s ease-in-out infinite;
         }
 
-        /* POSE TO POSE:
-           diam -> melompat -> melambaikan tangan -> diam */
-        @keyframes berryPose {
-            /* Pose awal: diam */
-            0%, 10% {
-                transform: translateY(0) rotate(0deg) scale(1);
+        /* Animasi badan */
+        @keyframes berryBounce {
+            0%, 100% {
+                transform: translateY(0);
             }
 
-            /* Bersiap melompat */
-            18% {
-                transform: translateY(5px) scale(1.08, .92);
-            }
-
-            /* Pose melompat */
-            30% {
-                transform: translateY(-35px) rotate(-8deg) scale(1.05);
-            }
-
-            /* Mendarat */
-            40% {
-                transform: translateY(0) rotate(8deg) scale(1.1, .9);
-            }
-
-            /* Kembali berdiri */
-            48% {
-                transform: translateY(0) rotate(0deg) scale(1);
-            }
-
-            /* Pose melambaikan tangan */
-            55%, 75% {
-                transform: translateY(-5px) rotate(5deg) scale(1.05);
-            }
-
-            /* Pose akhir */
-            85%, 100% {
-                transform: translateY(0) rotate(0deg) scale(1);
+            50% {
+                transform: translateY(-12px);
             }
         }
 
-        /* STRAIGHT AHEAD:
-           gerakan tangan berurutan saat melambaikan tangan */
+        /* Animasi tangan melambai */
         @keyframes berryWave {
-            0%, 48%, 85%, 100% {
-                transform: rotate(0deg);
+            0%, 100% {
+                transform: rotate(15deg);
             }
 
-            52% {
-                transform: rotate(-20deg);
-            }
-
-            58% {
-                transform: rotate(25deg);
-            }
-
-            64% {
+            50% {
                 transform: rotate(-25deg);
             }
+        }
 
-            70% {
-                transform: rotate(25deg);
+        /* Animasi mata berkedip */
+        @keyframes berryBlink {
+            0%, 42%, 46%, 100% {
+                transform: scaleY(1);
             }
 
-            76% {
-                transform: rotate(-15deg);
+            44% {
+                transform: scaleY(.1);
             }
         }
 
-        /* Bayangan ikut berubah saat stroberi melompat */
+        /* Animasi bayangan */
         @keyframes berryShadow {
-            0%, 10%, 48%, 85%, 100% {
+            0%, 100% {
                 transform: scale(1);
                 opacity: .7;
             }
 
-            30% {
-                transform: scale(.55);
-                opacity: .25;
-            }
-
-            40% {
-                transform: scale(1.2);
-                opacity: .85;
-            }
-
-            55%, 75% {
-                transform: scale(.9);
-                opacity: .5;
+            50% {
+                transform: scale(.7);
+                opacity: .35;
             }
         }
 
-        /* Tampilan tablet dan HP */
+        /* Tombol belanja */
+        .btn-berry-shop {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 11px 25px;
+            background: var(--pink-dark);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            border-radius: 30px;
+            box-shadow: 0 5px 12px rgba(216, 92, 109, .2);
+            transition: all .3s ease;
+        }
+
+        .btn-berry-shop:hover {
+            background: var(--pink-primary);
+            color: #ffffff;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(216, 92, 109, .3);
+        }
+
+        /* Tampilan HP dan tablet */
         @media (max-width: 767px) {
             .story-copy {
                 transform: translateY(0);
                 text-align: center;
             }
 
-            .berry-mascot {
-                font-size: 65px;
+            .berry-character {
+                transform-origin: center;
             }
 
-            .berry-hand {
-                font-size: 32px;
+            .berry-mascot-area {
+                margin-top: 20px;
             }
         }
 
@@ -418,20 +550,64 @@
                             percaya dirimu setiap hari.
                         </p>
 
-                        <!-- MASKOT STROBERI -->
+                        <!-- MASKOT STRAWBERRY -->
                         <div class="berry-mascot-area">
 
-                            <span class="berry-mascot" aria-label="Maskot stroberi">
-                                🍓
-                            </span>
+                            <div class="berry-character">
 
-                            <span class="berry-hand" aria-hidden="true">
-                                👋
-                            </span>
+                                <div class="berry-body">
+
+                                    <!-- DAUN -->
+                                    <div class="berry-leaves">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                        <div class="berry-stem"></div>
+                                    </div>
+
+                                    <!-- BIJI -->
+                                    <div class="berry-seeds">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+
+                                    <!-- MATA -->
+                                    <div class="berry-eyes">
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+
+                                    <!-- PIPI -->
+                                    <div class="berry-cheeks">
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+
+                                    <!-- SENYUM -->
+                                    <div class="berry-smile"></div>
+
+                                </div>
+
+                                <!-- TANGAN -->
+                                <div class="berry-hand" aria-hidden="true">
+                                    👋
+                                </div>
+
+                            </div>
+
+                            <!-- BAYANGAN -->
+                            <div class="berry-shadow"></div>
+
+                            <!-- TOMBOL KATALOG -->
+                            <a href="katalog.html" class="btn-berry-shop">
+                                Belanja Sekarang Juga
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
 
                         </div>
-
-                        <div class="berry-shadow"></div>
 
                     </div>
 
