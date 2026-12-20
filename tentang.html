@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -55,7 +54,7 @@
         }
 
         /* =================================
-           3. STAGING - ANIMASI HALAMAN
+           STAGING - ANIMASI HALAMAN
         ================================= */
 
         /* Judul muncul pertama */
@@ -122,6 +121,164 @@
             to {
                 opacity: 1;
                 transform: translateY(0) scale(1);
+            }
+        }
+
+        /* =================================
+           STRAIGHT AHEAD AND POSE TO POSE
+           ANIMASI MASKOT STROBERI
+        ================================= */
+
+        /* Posisi tulisan dinaikkan sedikit */
+        .story-copy {
+            transform: translateY(-15px);
+        }
+
+        /* Area maskot */
+        .berry-mascot-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 12px;
+            min-height: 125px;
+        }
+
+        /* Maskot stroberi */
+        .berry-mascot {
+            display: inline-block;
+            font-size: 75px;
+            line-height: 1;
+            transform-origin: center bottom;
+
+            /* Pose to Pose */
+            animation: berryPose 4s ease-in-out infinite;
+        }
+
+        /* Tangan maskot */
+        .berry-hand {
+            display: inline-block;
+            font-size: 38px;
+            transform-origin: bottom center;
+
+            /* Straight Ahead */
+            animation: berryWave 4s ease-in-out infinite;
+        }
+
+        /* Bayangan maskot */
+        .berry-shadow {
+            width: 65px;
+            height: 10px;
+            background: rgba(216, 92, 109, 0.18);
+            border-radius: 50%;
+            margin: -3px auto 0;
+
+            animation: berryShadow 4s ease-in-out infinite;
+        }
+
+        /* POSE TO POSE:
+           diam -> melompat -> melambaikan tangan -> diam */
+        @keyframes berryPose {
+            /* Pose awal: diam */
+            0%, 10% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+
+            /* Bersiap melompat */
+            18% {
+                transform: translateY(5px) scale(1.08, .92);
+            }
+
+            /* Pose melompat */
+            30% {
+                transform: translateY(-35px) rotate(-8deg) scale(1.05);
+            }
+
+            /* Mendarat */
+            40% {
+                transform: translateY(0) rotate(8deg) scale(1.1, .9);
+            }
+
+            /* Kembali berdiri */
+            48% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+
+            /* Pose melambaikan tangan */
+            55%, 75% {
+                transform: translateY(-5px) rotate(5deg) scale(1.05);
+            }
+
+            /* Pose akhir */
+            85%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+        }
+
+        /* STRAIGHT AHEAD:
+           gerakan tangan berurutan saat melambaikan tangan */
+        @keyframes berryWave {
+            0%, 48%, 85%, 100% {
+                transform: rotate(0deg);
+            }
+
+            52% {
+                transform: rotate(-20deg);
+            }
+
+            58% {
+                transform: rotate(25deg);
+            }
+
+            64% {
+                transform: rotate(-25deg);
+            }
+
+            70% {
+                transform: rotate(25deg);
+            }
+
+            76% {
+                transform: rotate(-15deg);
+            }
+        }
+
+        /* Bayangan ikut berubah saat stroberi melompat */
+        @keyframes berryShadow {
+            0%, 10%, 48%, 85%, 100% {
+                transform: scale(1);
+                opacity: .7;
+            }
+
+            30% {
+                transform: scale(.55);
+                opacity: .25;
+            }
+
+            40% {
+                transform: scale(1.2);
+                opacity: .85;
+            }
+
+            55%, 75% {
+                transform: scale(.9);
+                opacity: .5;
+            }
+        }
+
+        /* Tampilan tablet dan HP */
+        @media (max-width: 767px) {
+            .story-copy {
+                transform: translateY(0);
+                text-align: center;
+            }
+
+            .berry-mascot {
+                font-size: 65px;
+            }
+
+            .berry-hand {
+                font-size: 32px;
             }
         }
 
@@ -236,28 +393,47 @@
                 <!-- TEKS KANAN -->
                 <div class="col-md-6">
 
-                    <h2 class="fw-bold mb-3"
-                        style="color: var(--pink-dark);">
-                        Kisah Pinkéa Berry
-                    </h2>
+                    <div class="story-copy">
 
-                    <p class="text-muted">
-                        Didirikan dengan cinta,
-                        <strong>Pinkéa Berry</strong> hadir untuk menjawab
-                        kebutuhan para pencinta kosmetik yang menginginkan
-                        produk berkualitas, aman, dan ramah di kantong.
-                        Kami percaya bahwa setiap individu memiliki
-                        kecantikan unik yang siap dipancarkan.
-                    </p>
+                        <h2 class="fw-bold mb-3"
+                            style="color: var(--pink-dark);">
+                            Kisah Pinkéa Berry
+                        </h2>
 
-                    <p class="text-muted">
-                        All produk yang kami kurasi telah melalui uji
-                        kelayakan, bebas dari bahan kimia berbahaya,
-                        serta ramah lingkungan (*cruelty-free*).
-                        Kami berkomitmen untuk terus menghadirkan tren
-                        *make-up* terbaru yang bisa menunjang rasa
-                        percaya dirimu setiap hari.
-                    </p>
+                        <p class="text-muted">
+                            Didirikan dengan cinta,
+                            <strong>Pinkéa Berry</strong> hadir untuk menjawab
+                            kebutuhan para pencinta kosmetik yang menginginkan
+                            produk berkualitas, aman, dan ramah di kantong.
+                            Kami percaya bahwa setiap individu memiliki
+                            kecantikan unik yang siap dipancarkan.
+                        </p>
+
+                        <p class="text-muted">
+                            All produk yang kami kurasi telah melalui uji
+                            kelayakan, bebas dari bahan kimia berbahaya,
+                            serta ramah lingkungan (*cruelty-free*).
+                            Kami berkomitmen untuk terus menghadirkan tren
+                            *make-up* terbaru yang bisa menunjang rasa
+                            percaya dirimu setiap hari.
+                        </p>
+
+                        <!-- MASKOT STROBERI -->
+                        <div class="berry-mascot-area">
+
+                            <span class="berry-mascot" aria-label="Maskot stroberi">
+                                🍓
+                            </span>
+
+                            <span class="berry-hand" aria-hidden="true">
+                                👋
+                            </span>
+
+                        </div>
+
+                        <div class="berry-shadow"></div>
+
+                    </div>
 
                 </div>
             </div>
